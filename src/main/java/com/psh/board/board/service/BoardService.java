@@ -61,6 +61,7 @@ public class BoardService {
         return BoardResponse.from(board);
     }
 
+    // 5. 게시글 삭제
     @Transactional
     public void delete(Long id) {
         Board board = boardRepository.findById(id).orElseThrow(()-> new IllegalArgumentException("존재하지 않는 게시글입니다. id=" + id));
