@@ -58,6 +58,7 @@ public class BoardService {
         Board board = boardRepository.findByIdWithMember(id).orElseThrow(()-> new IllegalArgumentException("존재하지 않는 게시글입니다. id=" + id));
 
         board.update(request.title(), request.content());
+        boardRepository.flush();
         return BoardResponse.from(board);
     }
 

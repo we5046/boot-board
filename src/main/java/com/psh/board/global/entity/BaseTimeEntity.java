@@ -17,10 +17,11 @@ public abstract class BaseTimeEntity {
     // 혼자 객체를 만들 일이 없는 상속 전용 부모 클래스
 
     @CreatedDate
-    @Column(updatable = false)
+    @Column(updatable = false, nullable = false)
     private LocalDateTime createdAt;
 
     @LastModifiedDate
+    @Column(nullable = false)
     private LocalDateTime updatedAt;
 
 }
