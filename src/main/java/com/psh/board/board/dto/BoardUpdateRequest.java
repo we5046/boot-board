@@ -9,6 +9,7 @@ public record BoardUpdateRequest(
         String title,
 
         @NotBlank(message = "내용은 필수입니다.")
+        @Size(max = 15000, message = "내용은 15000자 이하로 입력해 주세요.")
         String content
 ) {
 }
